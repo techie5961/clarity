@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airtime, Data, Bills & Daily Tasks | Clarity</title>
+  <meta name="description" content="Earn from daily tasks across social media, buy airtime and data, pay bills, and withdraw instantly." />
+
+  <!-- Fonts (Outfit as fallback only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Tailwind CDN (for demo — use a build for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            // Apple system font primary, Outfit fallback
+            outfit: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'Outfit', 'sans-serif'],
+          },
+          colors: {
+            bgColor: '#EEF6FF',
+            TextbgColor: '#0A66C2',
+            textColor: '#1F2937',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Apple system font as primary everywhere */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                   "Segoe UI", Roboto, "Helvetica Neue", Arial, "Outfit", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .whatsapp-widget { position: fixed; bottom: 20px; left: 20px; z-index: 1000; }
+    .whatsapp-widget a {
+      display: flex; width: 60px; height: 60px; background-color: #25D366;
+      border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,.2);
+      transition: transform .3s ease; align-items: center; justify-content: center;
+      color: #fff; font-size: 30px;
+    }
+    .whatsapp-widget a:hover { transform: scale(1.1); }
+
+    /* Make the FAQ arrow rotate when open */
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+    details summary .ri-arrow-down-s-line { transition: transform .3s ease; }
+    details[open] summary .ri-arrow-down-s-line { transform: rotate(180deg); }
+  </style>
+</head>
+
+<body class="font-outfit text-textColor bg-white">
+
+  <!-- ================= HEADER ================= -->
+  <header class="bg-white fixed top-0 w-full border z-[1000] shadow-md px-6 lg:px-20 py-4 flex justify-between items-center rounded-full">
+    <a class="flex items-end gap-2" href="/">
+      <div class="w-10 h-10 rounded-lg bg-TextbgColor text-white flex items-center justify-center">
+        <i class="ri-flashlight-fill text-xl"></i>
+      </div>
+      <span class="text-TextbgColor text-base font-bold">Clarity</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-10">
+      <li class="list-none cursor-pointer">Home</li>
+      <li class="list-none cursor-pointer">Services</li>
+      <li class="list-none cursor-pointer">Rewards</li>
+      <li class="list-none cursor-pointer">How it works</li>
+      <li class="list-none cursor-pointer">FAQs</li>
+      <button class="w-fit duration-300 border border-TextbgColor text-TextbgColor rounded-sm px-4 py-1">Log In</button>
+      <button class="w-fit duration-300 bg-TextbgColor text-white rounded-sm px-4 py-1">Sign Up</button>
+    </nav>
+
+    <div class="lg:hidden text-2xl text-TextbgColor cursor-pointer">
+      <i class="ri-menu-line"></i>
+    </div>
+  </header>
+
+  <main class="pt-24">
+
+    <!-- ================= HERO ================= -->
+    <section class="lg:flex lg:items-center gap-10 lg:justify-between lg:px-20 bg-bgColor h-screen mb-4 px-5 lg:pt-0 pt-10 grid grid-cols-1">
+      <div class="lg:w-[50vw] lg:text-left text-center">
+        <p class="text-base flex items-center gap-2 text-TextbgColor font-medium lg:w-full w-fit mx-auto">
+          <i class="ri-task-line"></i>
+          Earn from <span class="bg-TextbgColor px-2 py-1 rounded-sm text-white">Daily Tasks</span> &amp; Rewards
+        </p>
+        <h1 class="font-bold lg:text-[40px] lg:leading-[48px] lg:mt-2 text-3xl my-3">
+          Complete daily social media tasks, earn rewards, and withdraw instantly.
+        </h1>
+        <p class="lg:text-xl lg:my-5 text-lg">
+          Get paid to like, follow, share and comment on TikTok, Instagram, X, Facebook and YouTube — then spend your
+          earnings on airtime, data and bill payments, or cash out to your bank in seconds.
+        </p>
+        <button class="w-fit duration-300 bg-TextbgColor text-white lg:px-6 lg:py-2 px-8 py-4 rounded-sm lg:mt-0 mt-4 inline-flex items-center gap-2">
+          Create Free Account <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+
+      <div class="lg:w-[40vw] text-center flex items-center justify-center w-full">
+        <div class="w-full aspect-square max-w-md rounded-3xl bg-white shadow-lg flex items-center justify-center text-TextbgColor">
+          <div class="text-center">
+            <i class="ri-smartphone-line text-7xl"></i>
+            <p class="font-bold text-xl mt-2">Your App Screenshot</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="w-full mt-20 px-5 lg:px-20">
+      <div class="text-center mb-12">
+        <span class="bg-bgColor text-TextbgColor rounded-3xl w-fit px-4 py-2 inline-flex items-center gap-2">
+          <i class="ri-apps-2-line"></i> Services
+        </span>
+        <h2 class="text-3xl lg:text-[40px] font-bold lg:leading-[48px] text-gray-900 mt-4">
+          Everything you need in <span class="text-TextbgColor">one wallet</span>
+        </h2>
+        <p class="text-gray-500 mt-3 text-sm lg:text-base max-w-xl mx-auto">
+          Earn from daily tasks, then spend on airtime, data and bills — all from one balance.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6 lg:gap-8 mb-12">
+        <!-- Daily Tasks (PRIMARY FEATURE — first card) -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center ring-1 ring-TextbgColor/20">
+          <div class="w-14 h-14 rounded-full bg-TextbgColor text-white flex items-center justify-center mb-4">
+            <i class="ri-task-line text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Daily Tasks</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Earn from tasks across TikTok, Instagram, X, Facebook &amp; YouTube — every day.</p>
+          <div class="bg-bgColor rounded-full px-4 py-2 mt-auto text-xs font-semibold text-TextbgColor inline-flex items-center gap-1">
+            <i class="ri-flashlight-fill"></i> Primary feature
+          </div>
+        </div>
+        <!-- Airtime -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-full bg-bgColor text-TextbgColor flex items-center justify-center mb-4">
+            <i class="ri-phone-fill text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Airtime Top-Up</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">MTN, Airtel, Glo, 9mobile — instant delivery at discounted rates.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 mt-auto text-xs font-semibold text-TextbgColor inline-flex items-center gap-1">
+            <i class="ri-flashlight-fill"></i> Instant • Discounted
+          </div>
+        </div>
+        <!-- Data -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-full bg-bgColor text-TextbgColor flex items-center justify-center mb-4">
+            <i class="ri-wifi-fill text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Data Bundles</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Daily, weekly and monthly plans for all networks at the best prices.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 mt-auto text-xs font-semibold text-TextbgColor inline-flex items-center gap-1">
+            <i class="ri-signal-tower-line"></i> All Networks
+          </div>
+        </div>
+        <!-- Bills -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-full bg-bgColor text-TextbgColor flex items-center justify-center mb-4">
+            <i class="ri-lightbulb-flash-fill text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Pay Bills</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Electricity, TV subscriptions, and more — paid in seconds.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 mt-auto text-xs font-semibold text-TextbgColor inline-flex items-center gap-1">
+            <i class="ri-tv-2-line"></i> Electricity • Cable TV
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how-it-works" class="w-full mt-20 px-5 lg:px-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-[40px] font-bold lg:leading-[48px] text-gray-900">
+          Get Started in <span class="text-TextbgColor">3 Simple Steps</span>
+        </h2>
+        <p class="text-gray-500 mt-3 text-sm lg:text-base max-w-xl mx-auto">
+          Sign up, complete daily tasks, and withdraw your earnings in minutes.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-full h-44 bg-bgColor rounded-xl flex items-center justify-center mb-4 text-TextbgColor">
+            <i class="ri-user-add-line text-6xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Create an Account</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Sign up with your email in less than a minute.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 flex items-center gap-2 mt-auto">
+            <i class="ri-shield-check-line text-TextbgColor"></i>
+            <span class="text-xs font-semibold text-TextbgColor">Fast &amp; secure registration</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-full h-44 bg-bgColor rounded-xl flex items-center justify-center mb-4 text-TextbgColor">
+            <i class="ri-task-line text-6xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Complete Daily Tasks</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Like, follow, share and comment across social media to earn rewards.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 flex items-center gap-2 mt-auto">
+            <i class="ri-calendar-check-line text-TextbgColor"></i>
+            <span class="text-xs font-semibold text-TextbgColor">New tasks every day</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+          <div class="w-full h-44 bg-bgColor rounded-xl flex items-center justify-center mb-4 text-TextbgColor">
+            <i class="ri-hand-coin-line text-6xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Withdraw Instantly</h3>
+          <p class="text-sm text-gray-500 mb-4 leading-relaxed">Cash out to your bank in seconds — or spend on airtime, data and bills.</p>
+          <div class="bg-gray-50 rounded-full px-4 py-2 flex items-center gap-2 mt-auto">
+            <i class="ri-flashlight-fill text-TextbgColor"></i>
+            <span class="text-xs font-semibold text-TextbgColor">Instant withdrawals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button class="bg-TextbgColor text-white px-8 py-3 rounded-full text-base font-semibold inline-flex items-center gap-2">
+          Get Started Now <i class="ri-arrow-right-line"></i>
+        </button>
+        <div class="flex flex-wrap items-center justify-center gap-6 mt-6 text-sm text-gray-500">
+          <span class="flex items-center gap-1.5"><i class="ri-check-line text-TextbgColor"></i> Trusted by thousands</span>
+          <span class="flex items-center gap-1.5"><i class="ri-check-line text-TextbgColor"></i> Instant payouts</span>
+          <span class="flex items-center gap-1.5"><i class="ri-check-line text-TextbgColor"></i> Secure &amp; private</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="lg:px-20 lg:h-[90vh] mt-40 px-5">
+      <p class="bg-bgColor text-TextbgColor rounded-3xl w-fit px-4 py-2 inline-flex items-center gap-2">
+        <i class="ri-star-line"></i> Why Choose Us?
+      </p>
+      <h2 class="lg:text-4xl font-bold mt-4 lg:mb-0 mb-10 text-3xl">Built for earners. Priced for value.</h2>
+
+      <div class="lg:flex lg:items-center lg:justify-between lg:h-[80vh] h-[500px] grid grid-cols-1">
+        <div class="lg:w-[30vw]">
+          <ul class="border-l-2 border-bgColor">
+            <li class="border-l-2 pl-4 flex flex-col py-6 border-TextbgColor">
+              <h4 class="font-semibold text-xl pb-1 flex items-center gap-2">
+                <i class="ri-task-line text-TextbgColor"></i> Real Paying Tasks
+              </h4>
+              <p class="text-gray-600 text-base">Fresh tasks across TikTok, Instagram, X, Facebook and YouTube every single day.</p>
+              <p class="text-gray-500 text-sm mt-1">Earn from social media you already use</p>
+            </li>
+          </ul>
+          <ul class="border-l-2 border-bgColor">
+            <li class="border-l-2 pl-4 flex flex-col py-6">
+              <h4 class="font-semibold text-xl pb-1 flex items-center gap-2">
+                <i class="ri-flashlight-fill text-TextbgColor"></i> Instant Withdrawals
+              </h4>
+              <p class="text-gray-600 text-base">Cash out to your bank the moment you hit the payout threshold.</p>
+            </li>
+          </ul>
+          <ul class="border-l-2 border-bgColor">
+            <li class="border-l-2 pl-4 flex flex-col py-6">
+              <h4 class="font-semibold text-xl pb-1 flex items-center gap-2">
+                <i class="ri-price-tag-3-fill text-TextbgColor"></i> Best Prices on Airtime &amp; Data
+              </h4>
+              <p class="text-gray-600 text-base">Spend your earnings on discounted airtime, data and bills — plus better prices for resellers.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:max-w-2xl rounded-3xl mt-4 lg:mt-0">
+          <div class="w-full aspect-square max-w-md mx-auto rounded-3xl bg-bgColor flex flex-col items-center justify-center text-TextbgColor">
+            <i class="ri-smartphone-line text-7xl"></i>
+            <p class="font-bold mt-2">Phone Mockup</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="mt-40 bg-bgColor lg:py-28 py-12 px-5 lg:px-0">
+      <div class="lg:w-[50vw] text-center lg:mx-auto space-y-4">
+        <h1 class="text-[36px] leading-[38px] font-bold mt-10 lg:mt-0">Start Earning from Daily Tasks Today</h1>
+        <p class="text-xl">Create a free account, complete simple social media tasks, and withdraw your rewards instantly — or spend them on airtime, data and bills.</p>
+        <button class="bg-TextbgColor text-white lg:px-6 lg:py-2 px-8 py-4 rounded-sm inline-flex items-center gap-2">
+          Get Started <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="mt-24 lg:px-20 py-20 px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+          <span class="inline-flex items-center gap-1 bg-blue-50/80 text-blue-600 text-xs font-semibold tracking-wider uppercase rounded-full px-4 py-1.5 border border-blue-100">
+            <i class="ri-chat-quote-line"></i> Testimonials
+          </span>
+          <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">What our users have to say</h2>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto flex gap-6 w-full pb-6 pt-2 snap-x snap-mandatory no-scrollbar">
+        <!-- Card -->
+        <div class="flex flex-col justify-between bg-white border border-slate-100 rounded-2xl p-6 md:p-8 shrink-0 w-[290px] sm:w-[350px] md:w-[380px] snap-center shadow-md">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-amber-400">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="text-slate-600 text-sm md:text-base italic">"I do TikTok tasks every morning and airtime/data land in seconds. Daily rewards actually pay too."</p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-slate-50">
+            <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">JD</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm md:text-base">Jane Doe</h4>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">Verified User</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between bg-white border border-slate-100 rounded-2xl p-6 md:p-8 shrink-0 w-[290px] sm:w-[350px] md:w-[380px] snap-center shadow-md">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-amber-400">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="text-slate-600 text-sm md:text-base italic">"Withdrawals hit my bank instantly. Best task + VTU app I've used."</p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-slate-50">
+            <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">AU</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm md:text-base">Akwa Ugo</h4>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">Verified User</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between bg-white border border-slate-100 rounded-2xl p-6 md:p-8 shrink-0 w-[290px] sm:w-[350px] md:w-[380px] snap-center shadow-md">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-amber-400">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="text-slate-600 text-sm md:text-base italic">"I earn from tasks and resell data here — prices are great and payouts are fast."</p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-slate-50">
+            <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">BD</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm md:text-base">Babalola David</h4>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">Verified User</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQs ================= -->
+    <section class="w-full max-w-2xl mx-auto lg:space-y-4 space-y-8 mt-40 lg:px-0 px-5">
+      <div id="faqs" class="space-y-6 w-fit mx-auto text-center pb-10">
+        <p class="bg-bgColor w-fit h-fit text-base rounded-full lg:mx-auto flex justify-center items-center py-2 px-4 text-TextbgColor gap-2">
+          <i class="ri-question-line"></i> FAQs
+        </p>
+        <h2 class="lg:text-[40px] lg:leading-[48px] font-bold text-3xl">Frequently Asked Questions</h2>
+        <p class="text-xl">Here are the most common questions.</p>
+      </div>
+
+      <details class="border border-bgColor rounded-xl overflow-hidden">
+        <summary class="w-full flex gap-2 items-center bg-bgColor text-left font-medium cursor-pointer text-base px-8 py-4">
+          <i class="ri-question-line text-TextbgColor text-lg"></i>
+          How do daily tasks work?
+          <i class="ri-arrow-down-s-line text-lg ml-auto"></i>
+        </summary>
+        <div class="px-8 py-4 text-gray-600 text-sm">
+          New tasks are posted daily across TikTok, Instagram, X, Facebook and YouTube. Complete a task (like, follow, share, comment) and the reward is credited to your Clarity wallet instantly.
+        </div>
+      </details>
+
+      <details class="border border-bgColor rounded-xl overflow-hidden">
+        <summary class="w-full flex gap-2 items-center bg-bgColor text-left font-medium cursor-pointer text-base px-8 py-4">
+          <i class="ri-question-line text-TextbgColor text-lg"></i>
+          How fast is airtime and data delivery?
+          <i class="ri-arrow-down-s-line text-lg ml-auto"></i>
+        </summary>
+        <div class="px-8 py-4 text-gray-600 text-sm">
+          Deliveries are instant — usually under 5 seconds for all supported networks.
+        </div>
+      </details>
+
+      <details class="border border-bgColor rounded-xl overflow-hidden">
+        <summary class="w-full flex gap-2 items-center bg-bgColor text-left font-medium cursor-pointer text-base px-8 py-4">
+          <i class="ri-question-line text-TextbgColor text-lg"></i>
+          How do I fund my wallet?
+          <i class="ri-arrow-down-s-line text-lg ml-auto"></i>
+        </summary>
+        <div class="px-8 py-4 text-gray-600 text-sm">
+          You can fund your wallet via card, bank transfer, or USSD. Funds reflect instantly — but you can also earn without funding by completing tasks.
+        </div>
+      </details>
+
+      <details class="border border-bgColor rounded-xl overflow-hidden">
+        <summary class="w-full flex gap-2 items-center bg-bgColor text-left font-medium cursor-pointer text-base px-8 py-4">
+          <i class="ri-question-line text-TextbgColor text-lg"></i>
+          Are withdrawals really instant?
+          <i class="ri-arrow-down-s-line text-lg ml-auto"></i>
+        </summary>
+        <div class="px-8 py-4 text-gray-600 text-sm">
+          Yes — withdrawals are processed instantly to your bank account, 24/7.
+        </div>
+      </details>
+
+      <details class="border border-bgColor rounded-xl overflow-hidden">
+        <summary class="w-full flex gap-2 items-center bg-bgColor text-left font-medium cursor-pointer text-base px-8 py-4">
+          <i class="ri-question-line text-TextbgColor text-lg"></i>
+          Do you support resellers / API?
+          <i class="ri-arrow-down-s-line text-lg ml-auto"></i>
+        </summary>
+        <div class="px-8 py-4 text-gray-600 text-sm">
+          Yes. We offer reseller pricing and an API for developers. Contact us for details.
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact-us" class="lg:max-w-xl mt-22 mx-auto lg:pb-12 py-12 border-t border-bgColor lg:px-0 px-5">
+      <h2 class="text-2xl font-bold text-center mb-6">Contact Us</h2>
+      <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
+        <a href="mailto:contact@clarity.com" class="flex items-center gap-4 p-4 border rounded-xl hover:bg-blue-50 transition">
+          <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+            <i class="ri-mail-line text-2xl"></i>
+          </div>
+          <div>
+            <p class="font-semibold">Email</p>
+            <p class="text-sm text-gray-600">contact@clarity.com</p>
+          </div>
+        </a>
+        <a href="https://wa.me/234XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 border rounded-xl hover:bg-green-50 transition">
+          <div class="w-12 h-12 rounded-full bg-green-50 text-green-600 flex items-center justify-center">
+            <i class="ri-whatsapp-line text-2xl"></i>
+          </div>
+          <div>
+            <p class="font-semibold">WhatsApp</p>
+            <p class="text-sm text-gray-600">+234 XXX XXX XXXX</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-50 border-t border-gray-200 mt-20">
+    <div class="max-w-7xl mx-auto px-5 lg:px-20 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg bg-TextbgColor text-white flex items-center justify-center">
+              <i class="ri-flashlight-fill text-xl"></i>
+            </div>
+            <p class="font-semibold">Clarity</p>
+          </div>
+          <p class="text-gray-600 mt-2 max-w-xs">Earn from daily social media tasks, buy airtime, data &amp; pay bills — with instant withdrawals.</p>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">Company</p>
+          <ul class="space-y-3 text-sm md:text-base text-gray-600">
+            <li><a href="#services" class="hover:text-TextbgColor">Services</a></li>
+            <li><a href="#how-it-works" class="hover:text-TextbgColor">How it works</a></li>
+            <li><a href="#faqs" class="hover:text-TextbgColor">FAQs</a></li>
+            <li><a href="#contact-us" class="hover:text-TextbgColor">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">Reach out to us on:</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="ri-mail-line text-blue-600 mr-2 text-lg"></i>
+              <a href="mailto:contact@clarity.com" class="text-base text-gray-600 hover:text-blue-600">contact@clarity.com</a>
+            </li>
+            <li class="flex items-center">
+              <i class="ri-phone-line text-green-600 mr-2 text-lg"></i>
+              <a href="https://wa.me/234XXXXXXXXXX" class="text-base text-gray-600 hover:text-blue-600">WhatsApp: +234 XXX XXX XXXX</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-gray-200">
+        <p class="text-base text-gray-500 text-center">© 2026 Clarity. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= WHATSAPP WIDGET ================= -->
+  <div class="whatsapp-widget">
+    <a href="https://wa.me/234XXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="ri-whatsapp-fill"></i>
+    </a>
+  </div>
+
+</body>
+</html>

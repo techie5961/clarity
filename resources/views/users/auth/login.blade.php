@@ -1,0 +1,116 @@
+@extends('layout.users.auth')
+@section('title')
+    Login
+@endsection
+@section('main')
+     {{-- logo --}}
+            <div class="w-full max-w-500px column g-10px align-center text-center p-20px">
+               <div class="h-70px w-70px no-shrink no-select column align-center justify-center g-10px bg-light br-10px">
+                 <img onclick="window.location.href='{{ url('/') }}'" style="width:50%;" src="{{ asset(config('settings.logo')) }}" alt="Site Logo">
+        </div>  
+                {{-- new --}}
+           <strong class="font-size-1-5rem font-weight-900">Welcome back</strong>
+           <span class="opacity-05 font-weight-300">Sign in to continue earning</span>
+             
+            </div>
+        <form x-data="{ 
+            Checked : false,
+            // notify
+            Notify : {
+                Status : '',
+                Message : ''
+            }
+         }" class="w-full br-20px p-20px max-w-500px column g-10px bg-light border-width-1px border-style-solid border-color-rgt-01" action="{{ url('users/post/login/process') }}" method="POST" 
+         x-on:submit="
+         Notify.Status = '';
+         Notify.Message = '';
+         PostRequest($event,$el,function(response,error){
+           
+                let data=JSON.parse(response);
+                Notify.Status = data.status;
+                Notify.Message = data.message;
+                $refs.Notify.scrollIntoView({
+                    behavior : 'smooth'
+                });
+                if(data.status == 'success'){
+                    window.location.href='{{ url('users/login') }}'
+                }
+            },true,'Logging in...')">
+            {{-- notify --}}
+            <div x-ref="Notify" x-show="Notify.Status != ''" x-bind:style="Notify.Status == 'error' ? {
+                'background' : 'rgba(255,0,0,0.1)',
+                'color' : 'rgb(255,0,0)'
+            } : (Notify.Status == 'success' ? {
+                'background' : 'rgba(76, 175, 80,0.1)',
+                'color' : 'rgb(76, 175, 80)',
+            } : {
+                'background' : 'var(--primary-01)',
+                'color' : 'var(--primary)',
+            })" class="w-full row g-5px p-10px br-10px">
+          
+                <span x-text="Notify.Message"></span>
+            </div>
+            
+            </div>
+         
+           
+       {{-- csrf token --}}
+       <input type="hidden" name="_token" value="{{ @csrf_token() }}" class="inp input">
+
+
+          {{-- new input --}}
+        <div class="column g-5px w-full">
+            <label>Username or Email</label>
+            <div class="cont w-full">
+                <i class=" h-full perfect-square column align-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <g fill="currentColor">
+    <circle cx="9" cy="4.5" r="2.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></circle>
+    <path d="M13.762,15.516c.86-.271,1.312-1.221,.947-2.045-.97-2.191-3.159-3.721-5.709-3.721s-4.739,1.53-5.709,3.721c-.365,.825,.087,1.774,.947,2.045,1.225,.386,2.846,.734,4.762,.734s3.537-.348,4.762-.734Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+  </g>
+</svg>
+                </i>
+                <input name="id"  placeholder="Enter username or email" type="text" class="inp input required">
+            </div>
+        </div>
+
+      
+        
+         {{-- new input --}}
+        <div class="column g-5px w-full">
+            <label>Password</label>
+            <div class="cont w-full">
+  <i class=" h-full perfect-square column align-center justify-center">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <g fill="currentColor">
+    <path d="M5.75,8.25v-3.25c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25v3.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+    <line x1="9" y1="11.75" x2="9" y2="12.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></line>
+    <rect x="3.25" y="8.25" width="11.5" height="8" rx="2" ry="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></rect>
+  </g>
+</svg>
+                </i>
+                <input name="password"  placeholder="•••••" type="password" class="inp input required">
+            </div>
+        </div>
+        
+       
+        {{-- submit btn --}}
+        <button class="post">
+            
+            Login
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20">
+  <g fill="currentColor">
+    <line x1="3" y1="10" x2="17" y2="10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line>
+    <polyline points="12 15 17 10 12 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+  </g>
+</svg>
+        </button>
+       
+           <div class="hr" vitecss-type="solid"></div>
+          {{-- new row --}}
+          <div class="text-center m-bottom-20 w-full">
+            Don't have an account? <a onclick="Vitecss.navigate('{{ url('register') }}')" class="pc-pointer font-weight-600 no-u c-primary no-select">Create one</a>
+          </div>
+        </form>
+    
+@endsection

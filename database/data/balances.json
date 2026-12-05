@@ -1,0 +1,20 @@
+[
+   {
+        "key" : "main_balance",
+        "name" : "Task Wallet",
+        "debit" : true,
+        "credit" : false
+    },
+   {
+        "key" : "affiliate_balance",
+        "name" : "Affiliate Wallet",
+        "debit" : true,
+        "credit" : false
+    },
+     {
+        "key" : "deposit_balance",
+        "name" : "Deposit Wallet",
+        "debit" : true,
+        "credit" : false
+    }
+]
