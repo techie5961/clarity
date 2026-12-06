@@ -5,7 +5,7 @@
 @section('main')
     <section class="w-full column g-10px">
         <strong class="desc font-weight-900">Activate your account</strong>
-        <span class="opacity-07 m-bottom-20px">Select a package below to complete your one-time activation to unlock all platform features instantly.</span>
+        <span class="opacity-07 m-bottom-20px">Select a package below to complete your one-time activation to perform tasks and unlock all platform features instantly.</span>
    @if (!$packages->isEmpty())
         <div style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))" class="grid place-center w-full g-10px">
  @foreach ($packages as $data)
