@@ -141,7 +141,9 @@ class UserDashboardController extends Controller
     // daily tasks
     public function DailyTasks(){
      
-       
+       if(!Auth::guard('users')->user()->package && ($free_settings->upgrade ?? 'off') == 'on'){
+        return redirect('users/activate');
+       }
         $tasks=DB::table('tasks')->where('status','active')->whereColumn('completed','<','slots')->whereNotIn('id',function($q){
             $q->select('task->id')->where('user_id',Auth::guard('users')->user()->id)->from('task_proofs');
         })->orderBy('date','desc')->paginate(10);
