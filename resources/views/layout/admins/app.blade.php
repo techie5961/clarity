@@ -411,7 +411,7 @@
                     {{-- expandible body --}}
                     <div class="expandible-body">
                         <a href="{{ url('admins/packages/add') }}">Add New</a>
-                        <a href="{{ url('admins/pacxkages/manage') }}">Manage Packages</a>
+                        <a href="{{ url('admins/packages/manage') }}">Manage Packages</a>
                     </div>
                 </div>
 

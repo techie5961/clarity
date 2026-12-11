@@ -143,11 +143,24 @@
             </form>
             @else
             @if (Auth::guard('users')->user()->package)
-                  {{-- new --}}
-            <form action="{{ url('users/post/submit/task/proof/process') }}" method="POST" x-on:submit="
-            PostRequest($event,$el,function(){
-            
+            @if ($today_tasks >= json_decode(Auth::guard('users')->user()->package)->daily_tasks)
+                  <div style="color:var(--primary);" class="w-full row align-center g-10px p-15px br-5px box-shadow font-weight-300 bg-primary-01">
+              
+<span>
+  You are currently subscribed to the <span class="font-weight-700">{{ json_decode(Auth::guard('users')->user()->package)->package_name }}</span> package, which allows a maximum of <span class="font-weight-700">{{ json_decode(Auth::guard('users')->user()->package)->daily_tasks }}</span> task{{ json_decode(Auth::guard('users')->user()->package)->daily_tasks > 1 ? 's' : '' }} per day. You have reached your daily task limit. Please try again tomorrow to resume submitting tasks. Thank you for your understanding.
+</span>
+
+</div>
+            @else
+                      {{-- new --}}
+          <form action="{{ url('users/post/submit/task/proof/process') }}" enctype="multipart/form-data" method="POST" x-on:submit="
+            PostRequest($event,$el,function(response){
+            let data=JSON.parse(response);
+            if(data.status == 'success'){
+                Vitecss.navigate('{{ url('users/tasks') }}')
+            }
             },null,'Submitting...')" class="w-full align-center column p-15px g-10px">
+            <input type="hidden" name="id" value="{{ $task->id }}" class="inp input">
             <input type="hidden" name="_token" value="{{ @csrf_token() }}" class="inp input">
              <div style="color:rgb(71, 55, 13);" class="w-full row align-center g-10px p-15px br-5px box-shadow font-weight-300 bg-gold-transparent">
                <svg class="no-shrink" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 48 48">
@@ -169,7 +182,9 @@
                 PreviewPhoto($el,$el.closest('label'))" type="file" accept="image/*" class="display-none inp input required" name="screenshot">
               </label>
               <button class="post">Submit Proof</button>
-            </form>
+            </form>  
+            @endif
+          
             @else
             <div class="w-full align-center column p-15px g-10px">
                 <div class="w-full br-5px box-shadow no-select p-15px">

@@ -154,7 +154,7 @@ class UserDashboardController extends Controller
         return view('users.tasks',[
             'tasks' => $tasks,
             'category' => 'task',
-             'free_settings' => json_decode(DB::table('settings')->where('key','free_settings')->first()->value ?? '{}')
+             'free_settings' => json_decode(DB::table('settings')->where('key','free_settings')->first()->value ?? '{}'),
 
         ]);
     }
@@ -166,7 +166,8 @@ class UserDashboardController extends Controller
         return view('users.task',[
             'task' => $task,
             'category' => 'task',
-             'free_settings' => json_decode(DB::table('settings')->where('key','free_settings')->first()->value ?? '{}')
+             'free_settings' => json_decode(DB::table('settings')->where('key','free_settings')->first()->value ?? '{}'),
+             'today_tasks' => DB::table('task_proofs')->where('user_id',Auth::guard('users')->user()->id)->whereDate('date',Carbon::today())->count()
         ]);
     }
     
