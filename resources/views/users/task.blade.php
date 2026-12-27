@@ -109,7 +109,17 @@
                 <span class="font-weight-800">Submit Proof</span>
             </div>
             @if (($free_settings->upgrade ?? 'off') == 'off')
-                {{-- new --}}
+            @if ($today_tasks >= ($free_settings->daily_tasks ?? 1))
+                <div style="color:var(--primary);" class="w-full row align-center g-10px p-15px br-5px box-shadow font-weight-300 bg-primary-01">
+              
+<span>
+You are currently on Free Package, which allows a maximum of {{ $free_settings->daily_tasks }} task{{ $free_settings->daily_tasks == 1 ? '' : 's' }} per day.
+<br><br>
+You have reached your daily task limit. Please try again tomorrow. Thank you for your understanding.</span>
+
+</div>
+            @else
+                      {{-- new --}}
             <form action="{{ url('users/post/submit/task/proof/process') }}" enctype="multipart/form-data" method="POST" x-on:submit="
             PostRequest($event,$el,function(response){
             let data=JSON.parse(response);
@@ -141,6 +151,8 @@
               </label>
               <button class="post">Submit Proof</button>
             </form>
+            @endif
+          
             @else
             @if (Auth::guard('users')->user()->package)
             @if ($today_tasks >= json_decode(Auth::guard('users')->user()->package)->daily_tasks)

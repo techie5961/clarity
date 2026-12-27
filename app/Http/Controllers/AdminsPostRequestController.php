@@ -306,7 +306,8 @@ class AdminsPostRequestController extends Controller
         $value=[
             'tasks' => request('tasks'),
             'withdrawal' => request('withdrawal'),
-            'upgrade' => request('upgrade')
+            'upgrade' => request('upgrade'),
+            'daily_tasks' => request('daily_tasks')
         ];
        if(DB::table('settings')->where('key',$key)->exists()){
      DB::table('settings')->where('key',$key)->update([

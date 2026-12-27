@@ -50,6 +50,18 @@
                 </div>
                 <input type="hidden" name="withdrawal" value="{{ $settings->withdrawal ?? 'off' }}" class="inp input">
             </div>
+             {{-- new input --}}
+            <div class="w-full column g-10px">
+               <div class="column g-2px">
+                 <label>Daily Task Limit</label>
+                <small class="opacity-05">How many tasks maximum free users can perform daily</small>
+                </div> 
+              
+                <div class="cont">
+                <input placeholder="e.g 1" type="number" inputmode="numeric" name="daily_tasks" value="{{ $settings->daily_tasks ?? '' }}" class="inp required input">
+
+                </div>
+            </div>
             
            
            
